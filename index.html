@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>neco* · 个人工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='36' y2='36' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%238D93A0'/%3E%3Cstop offset='1' stop-color='%2368707E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='11' fill='url(%23g)'/%3E%3Cpath d='M12.5 13.5L10.5 9.5l4.2 1.7M23.5 13.5l2-4-4.2 1.7' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 22.5c0-4.7 3.1-8.5 7-8.5s7 3.8 7 8.5' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='15.5' cy='20' r='1.1' fill='%23fff'/%3E%3Ccircle cx='20.5' cy='20' r='1.1' fill='%23fff'/%3E%3Cpath d='M17 22.5c.6.6 1.4.6 2 0' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ============ 侧边栏 ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="assets/neco.jpg" alt="neco*" />
+        </div>
+        <div class="brand-text">
+          <strong>neco*</strong>
+          <span>个人工作台</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" title="收起侧边栏" aria-label="收起侧边栏"></button>
+      </div>
+
+      <div class="sidebar-search" id="sidebarSearch">
+        <span class="search-ico"></span>
+        <span>搜索工作台…</span>
+        <kbd>⌘K</kbd>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="nav-group-label">工作空间</div>
+        <button class="nav-item active" data-view="dashboard"><span class="nav-ico"></span><span>总览</span></button>
+        <button class="nav-item" data-view="links"><span class="nav-ico"></span><span>链接收藏</span><span class="nav-badge" id="navLinkCount">0</span></button>
+        <button class="nav-item" data-view="docs"><span class="nav-ico"></span><span>文档中心</span><span class="nav-badge" id="navDocCount">0</span></button>
+        <button class="nav-item" data-view="todo"><span class="nav-ico"></span><span>待办清单</span><span class="nav-badge" id="navTodoCount">0</span></button>
+        <button class="nav-item" data-view="focus"><span class="nav-ico"></span><span>专注番茄钟</span></button>
+        <button class="nav-item" data-view="kimi"><span class="nav-ico"></span><span>AI 对话</span><span class="nav-dot" id="kimiStatusDot"></span></button>
+
+        <div class="nav-group-label">陪伴与设置</div>
+        <button class="nav-item" data-view="cat"><span class="nav-ico"></span><span>我的小猫咪</span><span class="nav-dot" id="catMoodDot"></span></button>
+        <button class="nav-item" data-view="settings"><span class="nav-ico"></span><span>设置与备份</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="cat-mini-card" id="catMiniCard" title="点一点陪猫咪玩">
+          <div class="cat-mini-avatar" id="catMiniAvatar"></div>
+          <div class="cat-mini-info">
+            <strong id="catMiniName">neco</strong>
+            <span id="catMiniStatus">心情不错 · Lv.1</span>
+          </div>
+          <span class="cat-mini-heart">♥</span>
+        </div>
+        <div class="sidebar-meta">本地存储 · 数据仅保存在此浏览器</div>
+      </div>
+    </aside>
+
+    <!-- ============ 右侧主体 ============ -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="sidebarToggle" title="展开/收起侧边栏" aria-label="切换侧边栏"></button>
+          <div class="crumbs">
+            <span class="crumb-root">neco*</span>
+            <span class="crumb-sep">/</span>
+            <strong id="crumbCurrent">总览</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbarDate"></div>
+          <button class="icon-btn" id="themeToggle" title="切换深浅主题" aria-label="切换主题"></button>
+          <button class="btn btn-primary btn-sm" id="quickAddBtn"><span class="btn-plus">＋</span> 快速添加</button>
+          <div class="avatar" title="neco* 个人工作台"><img src="assets/neco.jpg" alt="头像" /></div>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <!-- ---------- 总览 ---------- -->
+        <section class="view active" data-view="dashboard">
+          <div class="hero">
+            <div class="hero-text">
+              <div class="hero-kicker" id="heroGreeting">欢迎回来 · neco* 陪着你</div>
+              <h1>晚上好</h1>
+              <p>常用网站、文档草稿、待办与专注计时，都在这张安静的灰白桌面上，还有猫咪 neco 陪着你。</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" id="heroNewDoc">＋ 新建文档</button>
+                <button class="btn btn-ghost" data-goto="links">管理链接 ↗</button>
+              </div>
+            </div>
+            <div class="hero-cat" id="heroCat"></div>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="dash-columns">
+            <div class="dash-main">
+              <div class="panel">
+                <div class="panel-head">
+                  <div><h2>常用快捷入口</h2><p>一键抵达你的高频网站</p></div>
+                  <button class="link-btn" data-goto="links">查看全部 →</button>
+                </div>
+                <div class="quick-links" id="dashQuickLinks"></div>
+                <div class="quick-add-bar">
+                  <span class="search-ico"></span>
+                  <input id="quickUrlInput" type="text" placeholder="粘贴网址，回车添加为快捷方式…（如 https://example.com）" />
+                  <button class="btn btn-primary btn-sm" id="quickUrlAdd">＋ 添加网站</button>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <div><h2>最近编辑的文档</h2><p>继续上一次的灵感</p></div>
+                  <button class="link-btn" data-goto="docs">文档中心 →</button>
+                </div>
+                <div class="recent-docs" id="dashRecentDocs"></div>
+              </div>
+            </div>
+
+            <div class="dash-side">
+              <div class="panel">
+                <div class="panel-head"><div><h2>今日待办</h2><p id="dashTodoSub">保持节奏</p></div></div>
+                <div class="dash-todo" id="dashTodo"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><div><h2>速记便签</h2><p>随手记下，不怕忘</p></div></div>
+                <div class="note-box">
+                  <textarea id="quickNote" rows="4" placeholder="写点什么…（自动保存）"></textarea>
+                  <div class="note-foot"><span id="noteSaved">已自动保存</span><span class="note-count" id="noteCount">0 字</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 链接收藏 ---------- -->
+        <section class="view" data-view="links">
+          <div class="page-head">
+            <div><h1>链接收藏</h1><p>GitHub、Tabbit 与常用网站，集中在这里</p></div>
+            <button class="btn btn-primary" id="addLinkBtn">＋ 添加链接</button>
+          </div>
+          <div class="toolbar">
+            <div class="tab-row" id="linkTabs"></div>
+            <div class="toolbar-right">
+              <div class="search-input"><span class="search-ico"></span><input id="linkSearch" type="text" placeholder="搜索名称或网址…" /></div>
+            </div>
+          </div>
+          <div class="link-grid" id="linkGrid"></div>
+          <div class="empty-state" id="linkEmpty" hidden>
+            <div class="empty-ico">🔗</div>
+            <h3>这里还没有链接</h3>
+            <p>点击右上角「添加链接」，把常用网站收进来</p>
+          </div>
+        </section>
+
+        <!-- ---------- 文档中心 ---------- -->
+        <section class="view" data-view="docs">
+          <div class="page-head">
+            <div><h1>文档中心</h1><p>支持富文本 / Markdown 编辑，改动自动保存到本地</p></div>
+            <div class="head-actions">
+              <button class="btn btn-ghost" id="exportDocBtn" title="导出当前文档">导出 .md</button>
+              <button class="btn btn-primary" id="newDocBtn">＋ 新建文档</button>
+            </div>
+          </div>
+          <div class="editor-shell">
+            <aside class="doc-list-pane">
+              <div class="doc-list-head">
+                <div class="search-input"><span class="search-ico"></span><input id="docSearch" type="text" placeholder="搜索文档…" /></div>
+                <button class="icon-btn" id="newDocMini" title="新建文档">＋</button>
+              </div>
+              <div class="doc-list" id="docList"></div>
+            </aside>
+            <div class="editor-pane" id="editorPane">
+              <div class="editor-top">
+                <input class="doc-title-input" id="docTitle" placeholder="无标题文档" />
+                <div class="editor-meta" id="docMeta">已保存</div>
+                <div class="editor-mode">
+                  <button class="mode-btn active" data-mode="write">编辑</button>
+                  <button class="mode-btn" data-mode="preview">预览</button>
+                  <button class="mode-btn" data-mode="split">分屏</button>
+                </div>
+              </div>
+              <div class="format-bar" id="formatBar">
+                <button data-fmt="bold" title="加粗"><b>B</b></button>
+                <button data-fmt="italic" title="斜体"><i>I</i></button>
+                <button data-fmt="h1" title="一级标题">H1</button>
+                <button data-fmt="h2" title="二级标题">H2</button>
+                <button data-fmt="ul" title="无序列表">• 列表</button>
+                <button data-fmt="check" title="任务清单">☑ 任务</button>
+                <button data-fmt="quote" title="引用">❝ 引用</button>
+                <button data-fmt="code" title="代码块">&lt;/&gt;</button>
+                <button data-fmt="link" title="链接">🔗 链接</button>
+                <button data-fmt="hr" title="分割线">―</button>
+                <span class="fmt-spacer"></span>
+                <button class="fmt-danger" id="deleteDocBtn" title="删除当前文档">🗑 删除</button>
+              </div>
+              <div class="editor-body" id="editorBody">
+                <textarea class="doc-textarea" id="docContent" placeholder="从这里开始写… 支持 Markdown 语法，例如 # 标题、**加粗**、- 列表"></textarea>
+                <div class="doc-preview markdown-body" id="docPreview"></div>
+              </div>
+              <div class="editor-foot">
+                <span id="docWordCount">0 字</span>
+                <span class="editor-foot-right">自动保存已开启 · <kbd>⌘S</kbd> 立即保存</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 待办清单 ---------- -->
+        <section class="view" data-view="todo">
+          <div class="page-head">
+            <div><h1>待办清单</h1><p>把要做的事写下来，专注当下</p></div>
+            <div class="todo-progress-pill" id="todoProgressPill">0 / 0 已完成</div>
+          </div>
+          <div class="todo-layout">
+            <div class="panel">
+              <div class="todo-add-row">
+                <input id="todoInput" type="text" placeholder="添加一项新的待办…（回车确认）" />
+                <select id="todoPriority" title="优先级">
+                  <option value="normal">普通</option>
+                  <option value="high">重要</option>
+                  <option value="low">稍后</option>
+                </select>
+                <button class="btn btn-primary" id="todoAddBtn">添加</button>
+              </div>
+              <div class="toolbar compact">
+                <div class="tab-row" id="todoTabs"></div>
+                <button class="link-btn" id="todoClearDone">清除已完成</button>
+              </div>
+              <div class="todo-list" id="todoList"></div>
+            </div>
+            <div class="panel todo-side-panel">
+              <h2>小提示</h2>
+              <p>重要事项会标记小红点，完成后可一键清理。左侧「今日待办」会同步显示未完成的条目。</p>
+              <div class="todo-summary" id="todoSummary"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 专注番茄钟 ---------- -->
+        <section class="view" data-view="focus">
+          <div class="page-head">
+            <div><h1>专注番茄钟</h1><p>一次只做一件事，猫咪会陪你一起</p></div>
+          </div>
+          <div class="focus-layout">
+            <div class="panel focus-card">
+              <div class="focus-modes" id="focusModes">
+                <button class="active" data-min="25">专注 25 分钟</button>
+                <button data-min="5">短休息 5 分钟</button>
+                <button data-min="15">长休息 15 分钟</button>
+              </div>
+              <div class="timer-ring">
+                <svg viewBox="0 0 240 240">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#8D93A0"/><stop offset="1" stop-color="#68707E"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="120" cy="120" r="106" />
+                  <circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="106" />
+                </svg>
+                <div class="timer-center">
+                  <div class="timer-digits" id="timerDigits">25:00</div>
+                  <div class="timer-label" id="timerLabel">保持专注</div>
+                </div>
+              </div>
+              <div class="focus-controls">
+                <button class="btn btn-primary btn-lg" id="timerStart">开始专注</button>
+                <button class="btn btn-ghost" id="timerReset">重置</button>
+              </div>
+              <div class="focus-task">
+                <input id="focusTaskInput" type="text" placeholder="这一轮想完成什么？（可选）" />
+              </div>
+            </div>
+            <div class="focus-side">
+              <div class="panel">
+                <div class="panel-head"><div><h2>今日专注</h2><p>累计的专注时光</p></div></div>
+                <div class="focus-stats" id="focusStats"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><div><h2>专注记录</h2><p>完成的番茄</p></div></div>
+                <div class="focus-log" id="focusLog"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 我的小猫咪 ---------- -->
+        <section class="view" data-view="cat">
+          <div class="page-head">
+            <div><h1>我的小猫咪</h1><p>工作间隙，别忘了摸摸它</p></div>
+            <button class="btn btn-ghost" id="renameCatBtn">✎ 给它改名字</button>
+          </div>
+          <div class="cat-layout">
+            <div class="panel cat-stage" id="catStage">
+              <div class="cat-speech" id="catSpeech">喵～今天也要一起加油呀！</div>
+              <div class="cat-big" id="catBig"></div>
+              <div class="cat-stage-floor"></div>
+              <div class="cat-actions">
+                <button class="cat-act" data-act="pet"><span>🖐</span>摸摸头</button>
+                <button class="cat-act" data-act="feed"><span>🐟</span>喂小鱼</button>
+                <button class="cat-act" data-act="play"><span>🧶</span>玩毛线</button>
+                <button class="cat-act" data-act="nap"><span>💤</span>打个盹</button>
+              </div>
+            </div>
+            <div class="cat-side">
+              <div class="panel">
+                <div class="panel-head"><div><h2>状态面板</h2><p id="catLevelText">Lv.1 · 见习小猫</p></div></div>
+                <div class="cat-bars" id="catBars"></div>
+                <div class="cat-exp-row"><span>成长经验</span><span id="catExpText">0 / 100</span></div>
+                <div class="bar-track"><div class="bar-fill exp" id="catExpBar"></div></div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><div><h2>猫咪档案</h2><p>它一直在这里等你</p></div></div>
+                <div class="cat-facts" id="catFacts"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- AI 对话 ---------- -->
+        <section class="view" data-view="kimi">
+          <div class="page-head">
+            <div><h1>AI 对话</h1><p>智谱 GLM 免费 / DeepSeek / Kimi，流式回复，仅保存在本地</p></div>
+            <div class="head-actions">
+              <button class="btn btn-ghost" id="kimiClearBtn">清空对话</button>
+              <button class="btn btn-ghost" id="kimiConfigBtn">⚙ API 设置</button>
+            </div>
+          </div>
+          <div class="kimi-shell">
+            <div class="kimi-bar">
+              <span class="kimi-status" id="kimiStatus"><span class="kimi-status-dot"></span>未配置 API Key</span>
+              <div class="kimi-bar-sels">
+                <select id="kimiProviderSelect" title="选择服务商">
+                  <option value="zhipu">智谱 GLM（免费）</option>
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="kimi">Kimi</option>
+                  <option value="custom">自定义</option>
+                </select>
+                <select id="kimiModelSelect" title="选择模型"></select>
+              </div>
+            </div>
+            <div class="kimi-messages" id="kimiMessages"></div>
+            <div class="kimi-compose">
+              <textarea id="kimiInput" rows="2" placeholder="给 AI 发消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+              <div class="kimi-compose-foot">
+                <span class="kimi-hint" id="kimiHint">需要 API Key 才能对话，点右上角「API 设置」填写</span>
+                <button class="btn btn-primary btn-sm" id="kimiSendBtn">发送</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 设置与备份 ---------- -->
+        <section class="view" data-view="settings">
+          <div class="page-head"><div><h1>设置与备份</h1><p>让数据安心留在本地</p></div></div>
+          <div class="settings-grid">
+            <div class="panel">
+              <h2>外观</h2>
+              <div class="setting-row">
+                <div><strong>界面主题</strong><p>默认灰白色浅色主题，也可切换深色护眼</p></div>
+                <div class="segmented" id="themeSegmented">
+                  <button data-theme-val="light" class="active">浅色灰白</button>
+                  <button data-theme-val="dark">深色</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div><strong>右下角猫咪挂件</strong><p>在任意页面陪伴你，点击可互动</p></div>
+                <label class="switch"><input type="checkbox" id="catFabToggle" checked /><span></span></label>
+              </div>
+            </div>
+            <div class="panel">
+              <h2>数据备份</h2>
+              <p class="setting-desc">所有链接、文档、待办、猫咪状态都保存在浏览器本地。可导出为 JSON 文件备份，或在其他设备导入。</p>
+              <div class="backup-actions">
+                <button class="btn btn-primary" id="exportDataBtn">⬇ 导出全部数据</button>
+                <button class="btn btn-ghost" id="importDataBtn">⬆ 导入数据</button>
+                <input type="file" id="importFile" accept="application/json" hidden />
+              </div>
+              <div class="setting-divider"></div>
+              <div class="setting-row danger-row">
+                <div><strong>恢复默认示例数据</strong><p>会清空当前所有内容，谨慎操作</p></div>
+                <button class="btn btn-danger-ghost" id="resetDataBtn">恢复默认</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h2>AI 对话</h2>
+              <p class="setting-desc">在「AI 对话」里可切换智谱 GLM（永久免费）、DeepSeek、Kimi 或自定义 OpenAI 兼容接口，支持流式回复与多轮对话。API Key 仅保存在本机浏览器。若浏览器直连报 Failed to fetch，请用 <code>python3 server.py</code> 启动工作台以启用本地转发代理。</p>
+              <div class="backup-actions">
+                <button class="btn btn-primary" id="kimiSettingsBtn">⚙ 配置 API Key</button>
+                <button class="btn btn-ghost" data-goto="kimi">前往对话 →</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h2>快捷键</h2>
+              <div class="shortcut-list">
+                <div><span>全局搜索</span><kbd>⌘ / Ctrl + K</kbd></div>
+                <div><span>新建文档</span><kbd>⌘ / Ctrl + N</kbd></div>
+                <div><span>立即保存文档</span><kbd>⌘ / Ctrl + S</kbd></div>
+                <div><span>收起 / 展开侧边栏</span><kbd>⌘ / Ctrl + B</kbd></div>
+                <div><span>关闭弹窗</span><kbd>Esc</kbd></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 右下角常驻猫咪挂件 -->
+  <div class="cat-fab" id="catFab">
+    <div class="cat-fab-bubble" id="catFabBubble" hidden></div>
+    <button class="cat-fab-btn" id="catFabBtn" title="点一点陪猫咪玩" aria-label="宠物小猫咪"></button>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h3 id="modalTitle">标题</h3><button class="icon-btn" id="modalClose">✕</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- 全局搜索 -->
+  <div class="modal-backdrop search-backdrop" id="searchBackdrop" hidden>
+    <div class="cmd-palette">
+      <div class="cmd-input-row"><span class="search-ico"></span><input id="cmdInput" type="text" placeholder="搜索链接、文档、待办，或输入指令…" /><kbd>Esc</kbd></div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
